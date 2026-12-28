@@ -49,10 +49,7 @@ export function gameReducer(
     }
     // Don't add the letter if it isn't neighboring the current sequence
     const isNeighboring = checkIfNeighbors({
-      indexA:
-        currentGameState.playedIndexes[
-          currentGameState.playedIndexes.length - 1
-        ],
+      indexA: currentGameState.playedIndexes.at(-1),
       indexB: payload.letterIndex,
       numColumns: Math.sqrt(currentGameState.letters.length),
       numRows: Math.sqrt(currentGameState.letters.length),
@@ -77,7 +74,7 @@ export function gameReducer(
     }
     // Don't remove a letter if the player didn't go back to the letter before the last letter
     let newPlayedIndexes = [...currentGameState.playedIndexes];
-    const lastIndexPlayed = newPlayedIndexes[newPlayedIndexes.length - 2];
+    const lastIndexPlayed = newPlayedIndexes.at(-2);
     if (lastIndexPlayed !== payload.letterIndex) {
       return currentGameState;
     }
