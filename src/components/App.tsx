@@ -36,6 +36,16 @@ function parseURLQuery():
   if (seedQuery != null) {
     const [seed, gridSizeRaw, minWordLengthRaw, easyModeRaw] =
       seedQuery.split("_");
+
+    if (
+      seed === undefined ||
+      gridSizeRaw === undefined ||
+      minWordLengthRaw === undefined ||
+      easyModeRaw === undefined
+    ) {
+      return [undefined, undefined, undefined, undefined];
+    }
+
     const gridSize = parseInt(gridSizeRaw);
     const minWordLength = parseInt(minWordLengthRaw);
     const easyMode = easyModeRaw === "e";
