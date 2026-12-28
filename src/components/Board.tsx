@@ -111,7 +111,7 @@ export default function Board({
       letterAvailability={gameOver ? false : !playedIndexes.includes(index)}
       index={index}
       dispatchGameState={dispatchGameState}
-      key={index + letter}
+      key={`${String(index)}-${letter}`}
     />
   ));
 
