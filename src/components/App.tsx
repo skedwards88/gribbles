@@ -136,8 +136,10 @@ export default function App(): React.JSX.Element {
 
     case "heart":
       return (
-        <MoreGames<DisplayState>
-          setDisplay={setDisplay}
+        <MoreGames
+          closeAction={() => {
+            setDisplay("game");
+          }}
           games={["crossjig", "lexlet", "blobble", "wordfall", "logicGrid"]}
           repoName={"gribbles"}
           googleLink={
@@ -155,8 +157,13 @@ export default function App(): React.JSX.Element {
 
     case "installOverview":
       return (
-        <InstallOverview<DisplayState>
-          setDisplay={setDisplay}
+        <InstallOverview
+          closeAction={() => {
+            setDisplay("game");
+          }}
+          pwaInstallAction={() => {
+            setDisplay("pwaInstall");
+          }}
           googleAppLink={
             "https://play.google.com/store/apps/details?id=gribbles.io.github.skedwards88.twa&hl=en_US"
           }
@@ -170,8 +177,10 @@ export default function App(): React.JSX.Element {
 
     case "pwaInstall":
       return (
-        <PWAInstall<DisplayState>
-          setDisplay={setDisplay}
+        <PWAInstall
+          closeAction={() => {
+            setDisplay("game");
+          }}
           googleAppLink={
             "https://play.google.com/store/apps/details?id=gribbles.io.github.skedwards88.twa&hl=en_US"
           }

@@ -5,7 +5,8 @@ import seedrandom from "seedrandom";
 import {getRandomSeed} from "@skedwards88/shared-components/src/logic/getRandomSeed";
 import type {LetterQu} from "@skedwards88/word_logic";
 import {getFromStorage} from "@skedwards88/shared-components/src/logic/safeStorage";
-import {type TimerState} from "./timerInit";
+import {guardTimer} from "./timerValidator";
+import {guardGame} from "./gameValidator";
 
 export type GameState = {
   foundWords: string[];
@@ -89,9 +90,9 @@ export function gameInit({
   seed?: string;
   useSaved?: boolean;
 }): GameState {
-  const savedGameState = getFromStorage<GameState>("gribblesGameState");
+  const savedGameState = getFromStorage("gribblesGameState", guardGame);
 
-  const savedTimerState = getFromStorage<TimerState>("gribblesTimerState");
+  const savedTimerState = getFromStorage("gribblesTimerState", guardTimer);
 
   if (
     useSaved &&
