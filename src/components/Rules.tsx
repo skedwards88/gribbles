@@ -27,8 +27,8 @@ export default function Rules({
           timerDispatch({action: "play"});
           setDisplay("game");
         }}
-        onClickInstall={() => setDisplay("installOverview")}
-      ></PlayButtons>
+        onClickInstall={() => { setDisplay("installOverview"); }}
+       />
       <small>version {packageJson.version}</small>
     </div>
   );

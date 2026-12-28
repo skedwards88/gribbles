@@ -78,9 +78,9 @@ function Letter({
       className="letter"
       ref={letterRef}
       key={index.toString() + letter}
-      onPointerDown={(e) => handlePointerDown(e, index)}
-      onPointerEnter={(e) => handlePointerEnter(e, index, letterAvailability)}
-      onPointerUp={(e) => handlePointerUp(e)}
+      onPointerDown={(e) => { handlePointerDown(e, index); }}
+      onPointerEnter={(e) => { handlePointerEnter(e, index, letterAvailability); }}
+      onPointerUp={(e) => { handlePointerUp(e); }}
       draggable={false}
     >
       {letter}
@@ -106,7 +106,7 @@ export default function Board({
       index={index}
       dispatchGameState={dispatchGameState}
       key={index + letter}
-    ></Letter>
+     />
   ));
 
   const numColumns = Math.sqrt(letters.length);

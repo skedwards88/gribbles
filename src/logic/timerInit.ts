@@ -35,7 +35,7 @@ export function timerInit({
   return {
     remainingTime: gameLength,
     isRunning: false,
-    gameLength: gameLength,
-    bonusTime: bonusTime,
+    gameLength,
+    bonusTime,
   };
 }

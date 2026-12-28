@@ -46,10 +46,10 @@ export function timerReducer(
     return {...currentTimerState, isRunning: true};
   } else if (payload.action === "pause") {
     return {...currentTimerState, isRunning: false};
-  } else {
+  } 
     console.log(
       `unknown action: ${(payload as unknown as {action: string}).action}`,
     );
     return currentTimerState;
-  }
+  
 }

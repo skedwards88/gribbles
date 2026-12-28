@@ -40,9 +40,9 @@ function parseURLQuery():
     const minWordLength = parseInt(minWordLengthRaw);
     const easyMode = easyModeRaw === "e";
     return [seed, gridSize, minWordLength, easyMode];
-  } else {
+  } 
     return [undefined, undefined, undefined, undefined];
-  }
+  
 }
 
 export default function App(): React.JSX.Element {
@@ -102,8 +102,7 @@ export default function App(): React.JSX.Element {
 
   React.useEffect(() => {
     document.addEventListener("visibilitychange", handleVisibilityChange);
-    return (): void =>
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    return (): void => { document.removeEventListener("visibilitychange", handleVisibilityChange); };
   });
 
   // Store the previous state so that we can infer which analytics events to send
@@ -141,15 +140,13 @@ export default function App(): React.JSX.Element {
             setDisplay("game");
           }}
           games={["crossjig", "lexlet", "blobble", "wordfall", "logicGrid"]}
-          repoName={"gribbles"}
-          googleLink={
-            "https://play.google.com/store/apps/details?id=gribbles.io.github.skedwards88.twa&hl=en_US"
-          }
-          includeExtraInfo={true}
-          includeWordAttribution={true}
+          repoName="gribbles"
+          googleLink="https://play.google.com/store/apps/details?id=gribbles.io.github.skedwards88.twa&hl=en_US"
+          includeExtraInfo
+          includeWordAttribution
           userId={userId}
           sessionId={sessionId}
-        ></MoreGames>
+         />
       );
 
     case "info":
@@ -164,15 +161,13 @@ export default function App(): React.JSX.Element {
           pwaInstallAction={() => {
             setDisplay("pwaInstall");
           }}
-          googleAppLink={
-            "https://play.google.com/store/apps/details?id=gribbles.io.github.skedwards88.twa&hl=en_US"
-          }
+          googleAppLink="https://play.google.com/store/apps/details?id=gribbles.io.github.skedwards88.twa&hl=en_US"
           userId={userId}
           sessionId={sessionId}
           installPromptEvent={installPromptEvent}
           showInstallButton={showInstallButton}
           handleInstall={handleInstall}
-        ></InstallOverview>
+         />
       );
 
     case "pwaInstall":
@@ -181,13 +176,11 @@ export default function App(): React.JSX.Element {
           closeAction={() => {
             setDisplay("game");
           }}
-          googleAppLink={
-            "https://play.google.com/store/apps/details?id=gribbles.io.github.skedwards88.twa&hl=en_US"
-          }
-          pwaLink={"https://gribbles.twistedtrailgames.com/"}
+          googleAppLink="https://play.google.com/store/apps/details?id=gribbles.io.github.skedwards88.twa&hl=en_US"
+          pwaLink="https://gribbles.twistedtrailgames.com/"
           userId={userId}
           sessionId={sessionId}
-        ></PWAInstall>
+         />
       );
 
     case "game":
@@ -198,7 +191,7 @@ export default function App(): React.JSX.Element {
           timerState={timerState}
           timerDispatch={timerDispatch}
           setDisplay={setDisplay}
-        ></Game>
+         />
       );
 
     default:
@@ -207,7 +200,7 @@ export default function App(): React.JSX.Element {
           timerState={timerState}
           timerDispatch={timerDispatch}
           setDisplay={setDisplay}
-        ></TimerBlocker>
+         />
       );
   }
 }

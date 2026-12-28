@@ -148,10 +148,10 @@ export function gameReducer(
       playedIndexes: [],
       bonusWordCount: newBonusWordCount,
     };
-  } else {
+  } 
     console.log(
       `unknown action: ${(payload as unknown as {action: string}).action}`,
     );
     return currentGameState;
-  }
+  
 }

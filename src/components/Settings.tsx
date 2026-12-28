@@ -4,17 +4,17 @@ import type {TimerState} from "../logic/timerInit";
 import type {TimerReducerPayload} from "../logic/timerReducer";
 import type {DisplayState} from "./App";
 
-interface NewGameFormElements extends HTMLFormControlsCollection {
+type NewGameFormElements = {
   gridSize: HTMLInputElement;
   minWordLength: HTMLInputElement;
   gameLength: HTMLInputElement;
   bonusTime: HTMLInputElement;
   easyMode: HTMLInputElement;
-}
+} & HTMLFormControlsCollection
 
-interface NewGameFormElement extends HTMLFormElement {
+type NewGameFormElement = {
   readonly elements: NewGameFormElements;
-}
+} & HTMLFormElement
 
 export default function Settings({
   setDisplay,

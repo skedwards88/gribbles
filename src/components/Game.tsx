@@ -41,7 +41,7 @@ export default function Game({
         setDisplay={setDisplay}
         timerState={timerState}
         timerDispatch={timerDispatch}
-      ></ControlBar>
+       />
 
       <div id="stats">
         <Timer timerState={timerState} timerDispatch={timerDispatch} />
@@ -49,7 +49,7 @@ export default function Game({
           foundWordCount={gameState.foundWords.length}
           bonusWordCount={gameState.easyMode ? gameState.bonusWordCount : null}
           maxWordCount={gameState.allWords.length}
-        ></Score>
+         />
       </div>
 
       {timerState.remainingTime > 0 ? (
@@ -76,7 +76,7 @@ export default function Game({
         playedIndexes={gameState.playedIndexes}
         gameOver={timerState.remainingTime <= 0}
         dispatchGameState={dispatchGameState}
-      ></Board>
+       />
     </div>
   );
 }

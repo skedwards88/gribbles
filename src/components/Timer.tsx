@@ -13,9 +13,9 @@ export function Timer({
   React.useEffect(() => {
     let timerID: NodeJS.Timeout | undefined;
     if (timerState.isRunning) {
-      timerID = setInterval(() => timerDispatch({action: "decrement"}), 1000);
+      timerID = setInterval(() => { timerDispatch({action: "decrement"}); }, 1000);
     }
-    return (): void => clearInterval(timerID);
+    return (): void => { clearInterval(timerID); };
   }, [timerState.isRunning, timerDispatch]);
 
   let display;
@@ -41,7 +41,7 @@ export function TimerBlocker({
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
 }): React.JSX.Element {
   if (timerState.remainingTime <= 0) {
-    return <div className="App fadeOut">{"GAME OVER!"}</div>;
+    return <div className="App fadeOut">GAME OVER!</div>;
   }
 
   if (!timerState.isRunning) {

@@ -32,7 +32,7 @@ export default function ControlBar({
           setDisplay("pause");
         }}
         disabled={!timerState.isRunning || timerState.remainingTime <= 0}
-      ></button>
+       />
 
       <button
         id="newGameButton"
@@ -47,7 +47,7 @@ export default function ControlBar({
           });
           setDisplay("pause");
         }}
-      ></button>
+       />
 
       <button
         id="settingsButton"
@@ -55,7 +55,7 @@ export default function ControlBar({
           timerDispatch({action: "pause"});
           setDisplay("settings");
         }}
-      ></button>
+       />
 
       <button
         id="infoButton"
@@ -63,9 +63,9 @@ export default function ControlBar({
           timerDispatch({action: "pause"});
           setDisplay("info");
         }}
-      ></button>
+       />
 
-      <button id="heartButton" onClick={() => setDisplay("heart")}></button>
+      <button id="heartButton" onClick={() => { setDisplay("heart"); }} />
 
       <Share
         id="shareButton"
@@ -82,17 +82,17 @@ export default function ControlBar({
               gameState.minWordLength
             }_${gameState.easyMode ? "e" : "h"}`,
             origin: "control bar",
-            userId: userId,
-            sessionId: sessionId,
+            userId,
+            sessionId,
           });
         }}
-      ></Share>
+       />
 
       {!isRunningStandalone() ? (
         <button
           id="installButton"
-          onClick={() => setDisplay("installOverview")}
-        ></button>
+          onClick={() => { setDisplay("installOverview"); }}
+         />
       ) : (
         <></>
       )}
