@@ -1,6 +1,5 @@
-import {isKnown} from "@skedwards88/word_logic";
+import {isKnown, checkIfNeighbors} from "@skedwards88/word_logic";
 import {gameInit, type GameState} from "./gameInit";
-import {checkIfNeighbors} from "@skedwards88/word_logic";
 import {trie} from "./trie";
 
 export type GameReducerPayload =

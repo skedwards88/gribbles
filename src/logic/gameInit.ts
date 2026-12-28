@@ -1,10 +1,9 @@
 import {letterPool} from "./letterPool";
-import {shuffleArray} from "@skedwards88/word_logic";
-import {findAllWords} from "@skedwards88/word_logic";
+import {shuffleArray, findAllWords} from "@skedwards88/word_logic";
 import {trie} from "./trie";
 import seedrandom from "seedrandom";
 import {getRandomSeed} from "@skedwards88/shared-components/src/logic/getRandomSeed";
-import type {LetterQu} from "@skedwards88/word_logic/dist/Types";
+import type {LetterQu} from "@skedwards88/word_logic";
 import {getFromStorage} from "@skedwards88/shared-components/src/logic/safeStorage";
 import {type TimerState} from "./timerInit";
 
