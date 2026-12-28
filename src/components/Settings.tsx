@@ -10,11 +10,11 @@ type NewGameFormElements = {
   gameLength: HTMLInputElement;
   bonusTime: HTMLInputElement;
   easyMode: HTMLInputElement;
-} & HTMLFormControlsCollection
+} & HTMLFormControlsCollection;
 
 type NewGameFormElement = {
   readonly elements: NewGameFormElements;
-} & HTMLFormElement
+} & HTMLFormElement;
 
 export default function Settings({
   setDisplay,

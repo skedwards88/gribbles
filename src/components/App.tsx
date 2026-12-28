@@ -33,16 +33,15 @@ function parseURLQuery():
   const seedQuery = searchParams.get("puzzle");
 
   // The seed query consists of parts separated by an underscore
-  if (seedQuery) {
+  if (seedQuery != null) {
     const [seed, gridSizeRaw, minWordLengthRaw, easyModeRaw] =
       seedQuery.split("_");
     const gridSize = parseInt(gridSizeRaw);
     const minWordLength = parseInt(minWordLengthRaw);
     const easyMode = easyModeRaw === "e";
     return [seed, gridSize, minWordLength, easyMode];
-  } 
-    return [undefined, undefined, undefined, undefined];
-  
+  }
+  return [undefined, undefined, undefined, undefined];
 }
 
 export default function App(): React.JSX.Element {
@@ -59,9 +58,9 @@ export default function App(): React.JSX.Element {
   const [gameState, dispatchGameState] = React.useReducer(
     gameReducer,
     {
-      ...(seed && {seed}),
-      ...(gridSize && {gridSize}),
-      ...(minWordLength && {minWordLength}),
+      ...(seed != null && {seed}),
+      ...(gridSize != null && {gridSize}),
+      ...(minWordLength != null && {minWordLength}),
       ...(easyMode && {easyMode}),
     },
     gameInit,
@@ -70,7 +69,7 @@ export default function App(): React.JSX.Element {
   const [timerState, timerDispatch] = React.useReducer(
     timerReducer,
     {
-      useSaved: seed ? false : true,
+      useSaved: seed != null ? false : true,
     },
     timerInit,
   );
@@ -102,7 +101,9 @@ export default function App(): React.JSX.Element {
 
   React.useEffect(() => {
     document.addEventListener("visibilitychange", handleVisibilityChange);
-    return (): void => { document.removeEventListener("visibilitychange", handleVisibilityChange); };
+    return (): void => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
   });
 
   // Store the previous state so that we can infer which analytics events to send
@@ -146,7 +147,7 @@ export default function App(): React.JSX.Element {
           includeWordAttribution
           userId={userId}
           sessionId={sessionId}
-         />
+        />
       );
 
     case "info":
@@ -167,7 +168,7 @@ export default function App(): React.JSX.Element {
           installPromptEvent={installPromptEvent}
           showInstallButton={showInstallButton}
           handleInstall={handleInstall}
-         />
+        />
       );
 
     case "pwaInstall":
@@ -180,7 +181,7 @@ export default function App(): React.JSX.Element {
           pwaLink="https://gribbles.twistedtrailgames.com/"
           userId={userId}
           sessionId={sessionId}
-         />
+        />
       );
 
     case "game":
@@ -191,16 +192,22 @@ export default function App(): React.JSX.Element {
           timerState={timerState}
           timerDispatch={timerDispatch}
           setDisplay={setDisplay}
-         />
+        />
       );
 
-    default:
+    case "pause":
       return (
         <TimerBlocker
           timerState={timerState}
           timerDispatch={timerDispatch}
           setDisplay={setDisplay}
-         />
+        />
       );
+
+    default: {
+      const exhaustiveCheck: never = display;
+
+      throw new Error(`Invalid display type ${String(exhaustiveCheck)}`);
+    }
   }
 }

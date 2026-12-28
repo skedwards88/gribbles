@@ -98,25 +98,14 @@ export function gameInit({
     useSaved &&
     savedGameState &&
     savedTimerState &&
-    // validate that time remains
+    // time remains
     savedTimerState.remainingTime > 0 &&
-    // validate the shape of the saved state:
-    typeof savedGameState === "object" &&
-    savedGameState.seed &&
-    Array.isArray(savedGameState.foundWords) &&
-    Array.isArray(savedGameState.allWords) &&
-    Array.isArray(savedGameState.letters) &&
-    typeof savedGameState.easyMode === "boolean" &&
-    typeof savedGameState.minWordLength === "number" &&
-    (savedGameState.minWordLength === 3 ||
-      savedGameState.minWordLength === 4) &&
-    typeof savedGameState.bonusWordCount === "number" &&
-    savedGameState.bonusWordCount >= 0 &&
-    // validate that the saved state matches the specific parameters if any were passed:
-    (!minWordLength || savedGameState.minWordLength == minWordLength) &&
-    (!gridSize || Math.sqrt(savedGameState.letters.length) == gridSize) &&
-    (easyMode === undefined || savedGameState.easyMode == easyMode) &&
-    (!seed || savedGameState.seed === seed)
+    // the saved state matches the specific parameters if any were passed:
+    (minWordLength == null || savedGameState.minWordLength === minWordLength) &&
+    (gridSize == null ||
+      Math.sqrt(savedGameState.letters.length) === gridSize) &&
+    (easyMode == null || savedGameState.easyMode === easyMode) &&
+    (seed == null || savedGameState.seed === seed)
   ) {
     return {
       ...savedGameState,
@@ -127,36 +116,43 @@ export function gameInit({
     };
   }
 
-  if (!seed) {
-    seed = getRandomSeed();
-  }
+  const resolvedSeed = seed ?? getRandomSeed();
 
   // use the specified settings, otherwise check local storage, otherwise use default
-  gridSize =
-    gridSize ||
-    (savedGameState?.letters?.length &&
-      Math.sqrt(savedGameState?.letters?.length)) ||
-    4;
-  minWordLength = minWordLength || savedGameState?.minWordLength || 3;
-  easyMode = easyMode ?? savedGameState?.easyMode ?? true;
+  const resolvedGridSize = ((): number => {
+    if (gridSize != null) {
+      return gridSize;
+    }
+
+    if (savedGameState) {
+      return Math.sqrt(savedGameState.letters.length);
+    }
+
+    return 4;
+  })();
+
+  const resolvedMinWordLength =
+    minWordLength ?? savedGameState?.minWordLength ?? 3;
+
+  const resolvedEasyMode = easyMode ?? savedGameState?.easyMode ?? true;
 
   const [letters, allWords] = getPlayableLetters({
-    gridSize,
-    minWordLength,
-    easyMode,
-    seed,
+    gridSize: resolvedGridSize,
+    minWordLength: resolvedMinWordLength,
+    easyMode: resolvedEasyMode,
+    seed: resolvedSeed,
   });
 
   return {
     foundWords: [],
     bonusWordCount: 0,
-    minWordLength,
+    minWordLength: resolvedMinWordLength,
     letters,
     playedIndexes: [],
     result: "",
     allWords,
-    easyMode,
-    seed,
+    easyMode: resolvedEasyMode,
+    seed: resolvedSeed,
     wordInProgress: false,
     lastInvalidWord: null,
   };

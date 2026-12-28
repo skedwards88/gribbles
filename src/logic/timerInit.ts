@@ -29,13 +29,14 @@ export function timerInit({
   }
 
   // use the specified settings, otherwise check local storage, otherwise use default
-  gameLength = gameLength || savedTimerState?.gameLength || 60;
-  bonusTime = bonusTime ?? savedTimerState?.bonusTime ?? 5;
+  const resolvedGameLength = gameLength ?? savedTimerState?.gameLength ?? 60;
+
+  const resolvedBonusTime = bonusTime ?? savedTimerState?.bonusTime ?? 5;
 
   return {
-    remainingTime: gameLength,
+    remainingTime: resolvedGameLength,
     isRunning: false,
-    gameLength,
-    bonusTime,
+    gameLength: resolvedGameLength,
+    bonusTime: resolvedBonusTime,
   };
 }

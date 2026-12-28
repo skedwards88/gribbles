@@ -32,7 +32,7 @@ export default function ControlBar({
           setDisplay("pause");
         }}
         disabled={!timerState.isRunning || timerState.remainingTime <= 0}
-       />
+      />
 
       <button
         id="newGameButton"
@@ -47,7 +47,7 @@ export default function ControlBar({
           });
           setDisplay("pause");
         }}
-       />
+      />
 
       <button
         id="settingsButton"
@@ -55,7 +55,7 @@ export default function ControlBar({
           timerDispatch({action: "pause"});
           setDisplay("settings");
         }}
-       />
+      />
 
       <button
         id="infoButton"
@@ -63,9 +63,14 @@ export default function ControlBar({
           timerDispatch({action: "pause"});
           setDisplay("info");
         }}
-       />
+      />
 
-      <button id="heartButton" onClick={() => { setDisplay("heart"); }} />
+      <button
+        id="heartButton"
+        onClick={() => {
+          setDisplay("heart");
+        }}
+      />
 
       <Share
         id="shareButton"
@@ -78,24 +83,24 @@ export default function ControlBar({
             text: "Try out this Gribbles puzzle!",
             url: `https://gribbles.twistedtrailgames.com/?puzzle=${
               gameState.seed
-            }_${Math.sqrt(gameState.letters.length)}_${
-              gameState.minWordLength
-            }_${gameState.easyMode ? "e" : "h"}`,
+            }_${String(Math.sqrt(gameState.letters.length))}_${String(
+              gameState.minWordLength,
+            )}_${gameState.easyMode ? "e" : "h"}`,
             origin: "control bar",
             userId,
             sessionId,
           });
         }}
-       />
+      />
 
       {!isRunningStandalone() ? (
         <button
           id="installButton"
-          onClick={() => { setDisplay("installOverview"); }}
-         />
-      ) : (
-        <></>
-      )}
+          onClick={() => {
+            setDisplay("installOverview");
+          }}
+        />
+      ) : null}
     </div>
   );
 }

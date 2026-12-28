@@ -10,7 +10,7 @@ export default function Score({
   return (
     <div>
       <div>Left: {maxWordCount - foundWordCount + (bonusWordCount ?? 0)}</div>
-      {bonusWordCount !== null ? <div>Bonus: {bonusWordCount}</div> : <></>}
+      {bonusWordCount !== null ? <div>Bonus: {bonusWordCount}</div> : null}
     </div>
   );
 }
