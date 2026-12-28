@@ -2,7 +2,7 @@
 
 A jumbled word search game. Can you find all of the words that the computer finds?
 
-[Play here](https://skedwards88.github.io/gribbles/)!
+[Play here](https://gribbles.twistedtrailgames.com/)!
 
 <img width="366" alt="Screenshot of the gribbles game" src="https://github.com/skedwards88/gribbles/assets/25328854/2f76f6c5-f643-455c-8807-4b9b7fbd1f8b">
 

@@ -76,7 +76,7 @@ export default function ControlBar({
           handleShare({
             appName: "Gribbles",
             text: "Try out this Gribbles puzzle!",
-            url: `https://skedwards88.github.io/gribbles/?puzzle=${
+            url: `https://gribbles.twistedtrailgames.com/?puzzle=${
               gameState.seed
             }_${Math.sqrt(gameState.letters.length)}_${
               gameState.minWordLength
